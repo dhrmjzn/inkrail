@@ -20,7 +20,7 @@ try{data=JSON.parse(localStorage.inkrail1||'{}')}catch{}
 function persist(){try{localStorage.inkrail1=JSON.stringify(data)}catch{}}
 let featured=0,onlySaved=false,current=0,page=0,local=[],x
 function art(node,i,p){
- node.style.backgroundImage='url("'+(i===-1?local[p]:i+'.png')+'")'
+ node.style.backgroundImage='url("'+(i===-1?local[p]:i+'.webp')+'")'
  node.style.backgroundPosition=i===-1?'center':(p%2*100)+'% '+(Math.floor(p/2)*100)+'%'
 }
 function mark(i){
@@ -50,6 +50,7 @@ function render(){
 }
 function count(){return current<0?local.length:4}
 function show(){
+ $('page').style.setProperty('--progress',((page+1)/count()*100)+'%')
  art($('frame'),current,page);$('frame').classList.toggle('local',current<0)
  $('caption').textContent=current<0?'':stories[current][page+4]
  $('frame').setAttribute('aria-label',$('book').textContent+' panel '+(page+1))

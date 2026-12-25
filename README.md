@@ -3,6 +3,8 @@
 
 Read three original four-panel stories or select your own image pages. Import accepts JPEG, PNG and WebP, sorts by filename numerically, and releases the local object URLs on close. Imported pages are not uploaded. Built-in bookmarks and progress are stored in the browser.
 
+![Inkrail reader preview](preview.jpg)
+
 ## Controls
 Choose a story and tap a panel, use the arrows, or swipe to turn pages. Escape closes the reader. Finish marks a story as read. The star saves it to the Saved shelf.
 
