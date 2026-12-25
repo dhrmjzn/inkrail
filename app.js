@@ -18,7 +18,7 @@ const stories=[
 let data={}
 try{data=JSON.parse(localStorage.inkrail1||'{}')}catch{}
 function persist(){try{localStorage.inkrail1=JSON.stringify(data)}catch{}}
-let featured=0,onlySaved=false,current=0,page=0,local=[],x
+let featured=0,onlySaved=false,current=0,page=0,local=[],touchStart=null
 function art(node,i,p){
  node.style.backgroundImage='url("'+(i===-1?local[p]:i+'.webp')+'")'
  node.style.backgroundPosition=i===-1?'center':(p%2*100)+'% '+(Math.floor(p/2)*100)+'%'
@@ -66,8 +66,24 @@ function move(n){
 }
 $('reader').onclose=()=>{local.forEach(url=>URL.revokeObjectURL(url));local=[];render()}
 $('reader').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}}
-$('frame').ontouchstart=e=>{x=e.touches.length===1?e.touches[0].clientX:null}
-$('frame').ontouchend=e=>{if(x===null)return;const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>60){e.preventDefault();move(d<0?1:-1)}}
+const frame=$('frame')
+frame.ontouchstart=e=>{
+ touchStart=e.touches.length===1?e.touches[0]:null
+}
+frame.ontouchcancel=()=>{touchStart=null}
+frame.ontouchend=e=>{
+ const start=touchStart
+ touchStart=null
+ if(!start||e.touches.length)return
+ const end=e.changedTouches[0]
+ if(end.identifier!==start.identifier)return
+ const dx=end.clientX-start.clientX
+ const dy=end.clientY-start.clientY
+ // Preserve vertical scrolling and pinch zoom. Only consume horizontal swipes.
+ if(Math.abs(dx)<=60||Math.abs(dx)<=Math.abs(dy))return
+ e.preventDefault()
+ move(dx<0?1:-1)
+}
 $('frame').onclick=$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1)
 $('exit').onclick=()=>$('reader').close()
 $('left').onclick=()=>{featured=(featured+2)%3;render()};$('right').onclick=()=>{featured=(featured+1)%3;render()}
